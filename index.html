@@ -1066,6 +1066,16 @@ body.locked .tabbar{display:none!important}
         <button class="btn btn-primary btn-sm" onclick="downloadSite()">💾 Download offline copy</button>
       </div>
       <div class="exp-card">
+        <h3>🌙 Wake Lock</h3>
+        <p>Keep screen awake during cook mode. Persists per device.</p>
+        <button class="btn btn-sm" id="wakeLockSettingBtn" onclick="toggleWakeLock()" style="width:100%">🌙 Request Wake Lock</button>
+      </div>
+      <div class="exp-card">
+        <h3>⏭ Auto-Advance</h3>
+        <p>Auto-advance to next step when step timer finishes. Persists per device.</p>
+        <button class="btn btn-sm" id="cookAutoAdvanceSettingBtn" onclick="toggleCookAutoAdvance()" style="width:100%">⏭ Auto-Advance Off</button>
+      </div>
+      <div class="exp-card">
         <h3>📄 Printable cookbook (PDF)</h3>
         <p>A properly laid-out book — title page, preface, kitchen notes, then every recipe in order. Print it, bind it, or give it as a gift.</p>
         <div class="exp-meta"><strong>File:</strong> .pdf · <strong>How:</strong> your browser’s print window opens — choose <em>Save as PDF</em></div>
@@ -1236,7 +1246,7 @@ body.locked .tabbar{display:none!important}
 <!-- COOK MODE -->
 <div class="overlay" id="cookOverlay">
   <div class="modal cook-modal">
-    <div class="cook-head"><h2 id="cookTitle">Cook Mode</h2><button class="x-btn" style="color:rgba(255,255,255,.5)" onclick="closeOverlay('cookOverlay')">✕</button></div>
+    <div class="cook-head"><h2 id="cookTitle">Cook Mode</h2><button class="x-btn" style="color:rgba(255,255,255,.5)" onclick="closeOverlay('cookOverlay')">✕</button><button class="btn btn-sm" id="wakeLockBtn" onclick="toggleWakeLock()" title="Keep screen awake during cook mode" style="margin-left:8px">🌙 Request Wake Lock</button></div>
     <div class="cook-body">
       <div class="cook-prog"><div class="cook-prog-bar" id="cookProgBar"></div></div>
       <div class="cook-step-num" id="cookStepNum"></div>
@@ -1394,6 +1404,13 @@ try{localStorage.removeItem('wfc_trust_until');}catch(e){} // one-time cleanup o
 var _unsubRecipes=null,_unsubUsers=null;
 var _usersLoaded=false;
 var USERS={}; // uid -> {name, email} — public directory so everyone can see who added/wrote what
+var WAKE_LOCK_SUPPORTED = !!(window.navigator && 'wakeLock' in window.navigator);
+var wakeLockPref = false; // user OPT-IN preference for keeping the screen awake during cook mode (default OFF)
+var wakeLockSentinel = null; // the currently held screen wake lock sentinel
+var autoAdvancePref = false; // user OPT-IN preference for auto-advancing cook steps when timer finishes (default OFF)
+try{wakeLockPref=localStorage.getItem('wfc_wake_lock')==='1';}catch(e){}
+try{autoAdvancePref=localStorage.getItem('wfc_auto_advance')==='1';}catch(e){}
+var formBaseServings = 4; // base serving count the recipe is written for (set in openAdd/openEdit)
 function isLoggedIn(){return!!(window._authReady&&window._myUid&&!window._isGuest);}
 function initUsersSync(){
   _unsubUsers=window._fns.onSnapshot(window._usersCol,function(snap){
@@ -2422,6 +2439,7 @@ function startCook(id){
   cookFactor=(viewingId===id&&viewScale)?viewScale*viewPanF:1;cookUnits=(viewingId===id)?viewMetric:false;cookDone={};cookIngsOpen=true;
   document.getElementById('cookTitle').textContent=r.name;
   renderCookIngs();renderCookStep();closeOverlay('viewOverlay');openOverlay('cookOverlay');
+  if(wakeLockPref&&WAKE_LOCK_SUPPORTED){acquireWakeLock();}
 }
 function parseStepMinutes(text){
   var m=String(text).match(/(\d+)(?:\s*[-–to]+\s*(\d+))?\s*(hour|hr|minute|min)s?\b/i);
@@ -2431,6 +2449,43 @@ function parseStepMinutes(text){
   return n>0&&n<600?n*60:null;
 }
 function stopCookTimer(){if(cookTimer){clearInterval(cookTimer);cookTimer=null;}}
+/* — screen wake lock (Cook Mode) —
+   Holds the screen awake for the whole time Cook Mode is open while the user has opted in.
+   Default OFF, saved in localStorage. Re-requested when the page becomes visible again. */
+function wakeLockOn(){return wakeLockPref&&WAKE_LOCK_SUPPORTED;}
+function acquireWakeLock(){
+  if(!WAKE_LOCK_SUPPORTED||!wakeLockPref||wakeLockSentinel)return;
+  navigator.wakeLock.request('screen').then(function(s){
+    wakeLockSentinel=s;
+    s.onrelease=function(){wakeLockSentinel=null;};
+    updateWakeLockUI();
+  }).catch(function(){console.warn('Wake lock not available',wakeLockSentinel);});
+}
+function releaseWakeLock(){
+  if(wakeLockSentinel){try{wakeLockSentinel.release();}catch(e){}wakeLockSentinel=null;}
+  if(wakeLockPref){wakeLockPref=false;try{localStorage.setItem('wfc_wake_lock','0');}catch(e){}}
+  updateWakeLockUI();
+}
+function updateWakeLockUI(){
+  var btns=[document.getElementById('wakeLockBtn'),document.getElementById('wakeLockSettingBtn')];
+  btns.forEach(function(b){if(b){b.disabled=!WAKE_LOCK_SUPPORTED;b.textContent=wakeLockSentinel?'🌙 Release Wake Lock':'🌞 Request Wake Lock';b.title=wakeLockSentinel?'Release screen wake lock':'Request screen wake lock';}});
+}
+function toggleWakeLock(){
+  wakeLockPref=!wakeLockPref;
+  try{localStorage.setItem('wfc_wake_lock',wakeLockPref?'1':'0');}catch(e){}
+  if(wakeLockPref){acquireWakeLock();}else{releaseWakeLock();}
+  updateWakeLockUI();
+}
+function toggleCookAutoAdvance(){
+  autoAdvancePref=!autoAdvancePref;
+  try{localStorage.setItem('wfc_auto_advance',autoAdvancePref?'1':'0');}catch(e){}
+  updateAutoAdvanceUI();
+  showToast(autoAdvancePref?'Auto-advance on':'Auto-advance off');
+}
+function updateAutoAdvanceUI(){
+  var btns=[document.getElementById('cookAutoAdvanceBtn'),document.getElementById('cookAutoAdvanceSettingBtn')];
+  btns.forEach(function(b){if(b)b.textContent=autoAdvancePref?'⏭ Auto-Advance On':'⏭ Auto-Advance Off';});
+}
 function renderCookStep(){
   stopCookTimer();
   var total=cookSteps.length,pct=((cookIdx+1)/total)*100;
@@ -2457,7 +2512,13 @@ function timerToggle(){
   document.getElementById('timerToggleBtn').textContent='⏸ Pause';
   cookTimer=setInterval(function(){
     cookTimerSecs--;
-    if(cookTimerSecs<=0){cookTimerSecs=0;stopCookTimer();document.getElementById('timerToggleBtn').textContent='▶ Start';showToast('⏰ Timer done!');try{new AudioContext();}catch(e){}}
+    if(cookTimerSecs<=0){
+      cookTimerSecs=0;stopCookTimer();
+      document.getElementById('timerToggleBtn').textContent='▶ Start';
+      showToast('⏰ Timer done!');
+      try{new AudioContext();}catch(e){}
+      if(autoAdvancePref&&cookIdx<cookSteps.length-1){cookNext();showToast('⏭ Auto-advanced to step '+(cookIdx+1));}
+    }
     renderTimerDisplay();
   },1000);
 }
@@ -3838,7 +3899,7 @@ function exportPDF(){
 
 
 function openOverlay(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
-function closeOverlay(id){if(document.body.classList.contains('locked')&&(id==='acctOverlay'||id==='pendingOverlay'))return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';}
+function closeOverlay(id){if(document.body.classList.contains('locked')&&(id==='acctOverlay'||id==='pendingOverlay'))return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';if(id==='cookOverlay'){releaseWakeLock();}}
 document.querySelectorAll('.overlay').forEach(function(el){el.addEventListener('click',function(e){if(e.target===el)closeOverlay(el.id);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')['viewOverlay','addOverlay','cookOverlay'].forEach(closeOverlay);});
 
