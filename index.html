@@ -424,6 +424,21 @@ body.locked #acctOverlay .x-btn,body.locked #acctOverlay .modal-foot .btn:not(.b
 @media(min-width:1800px){:root{--fs:1.28;--sz:1.45}}
 @media(max-width:899px){:root{--fs:1.1;--sz:1}}
 .nav-item{white-space:normal}
+
+/* ---- Larger tap targets for mobile (48px min per WCAG) ---- */
+@media(max-width:899px){
+  .nav-item{min-height:48px;touch-action:manipulation}
+  .btn{min-height:44px;touch-action:manipulation}
+  .icon-btn{min-width:48px;min-height:48px;touch-action:manipulation}
+  .heart-btn{min-width:44px;min-height:44px;touch-action:manipulation;padding:8px}
+  .heart-btn svg{width:calc(24px*var(--fs));height:calc(24px*var(--fs))}
+  .heart-btn.heart-lg svg{width:calc(30px*var(--fs));height:calc(30px*var(--fs))}
+  .chip{min-height:40px;touch-action:manipulation}
+  .acct-tab{min-height:44px;touch-action:manipulation}
+  .toolbar .search-wrap input{min-height:44px;touch-action:manipulation}
+  .toolbar .filter-select{min-height:44px;touch-action:manipulation}
+  .sb-toggle{min-height:48px;min-width:48px;touch-action:manipulation}
+}
 .toolbar .search-wrap{flex:1 1 calc(240px*var(--fs))}
 .toolbar .filter-select{width:auto;flex:0 1 calc(190px*var(--fs))}
 .btn-lg{font-size:calc(15.5px*var(--fs));padding:.85rem 1.8rem;min-height:48px;border-radius:11px;font-weight:800;letter-spacing:.2px}
