@@ -7,13 +7,13 @@
 <meta name="description" content="A shared collection of Wortmann family recipes — browse, cook, and add to it together.">
 <meta property="og:title" content="Wortmann Family Cookbook">
 <meta property="og:description" content="A shared collection of Wortmann family recipes.">
-<meta property="og:image" content="icon-512.png">
+<meta property="og:image" content="icons/icon-512.png">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#2C2416">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-<link rel="icon" href="favicon.ico">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" href="icons/favicon.ico">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400;1,600&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script src="recipe-parser.js"></script>
 <script type="module">
@@ -1261,7 +1261,7 @@ body.locked .tabbar{display:none!important}
 <!-- COOK MODE -->
 <div class="overlay" id="cookOverlay">
   <div class="modal cook-modal">
-    <div class="cook-head"><h2 id="cookTitle">Cook Mode</h2><button class="x-btn" style="color:rgba(255,255,255,.5)" onclick="closeOverlay('cookOverlay')">✕</button><button class="btn btn-sm" id="wakeLockBtn" onclick="toggleWakeLock()" title="Keep screen awake during cook mode" style="margin-left:8px">🌙 Request Wake Lock</button></div>
+    <div class="cook-head"><h2 id="cookTitle">Cook Mode</h2><button class="x-btn" style="color:rgba(255,255,255,.5)" onclick="closeOverlay('cookOverlay')">✕</button><button class="btn btn-sm" id="wakeLockBtn" onclick="toggleWakeLock()" title="Keep screen awake during cook mode" style="margin-left:8px">🌙 Request Wake Lock</button><button class="btn btn-sm" id="cookAutoAdvanceBtn" onclick="toggleCookAutoAdvance()" title="Auto-advance to next step when timer finishes" style="margin-left:6px">⏭ Auto-Advance Off</button></div>
     <div class="cook-body">
       <div class="cook-prog"><div class="cook-prog-bar" id="cookProgBar"></div></div>
       <div class="cook-step-num" id="cookStepNum"></div>
@@ -2478,7 +2478,6 @@ function acquireWakeLock(){
 }
 function releaseWakeLock(){
   if(wakeLockSentinel){try{wakeLockSentinel.release();}catch(e){}wakeLockSentinel=null;}
-  if(wakeLockPref){wakeLockPref=false;try{localStorage.setItem('wfc_wake_lock','0');}catch(e){}}
   updateWakeLockUI();
 }
 function updateWakeLockUI(){
@@ -3914,7 +3913,7 @@ function exportPDF(){
 
 
 function openOverlay(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
-function closeOverlay(id){if(document.body.classList.contains('locked')&&(id==='acctOverlay'||id==='pendingOverlay'))return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';if(id==='cookOverlay'){releaseWakeLock();}}
+function closeOverlay(id){if(document.body.classList.contains('locked')&&(id==='acctOverlay'||id==='pendingOverlay'))return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';if(id==='cookOverlay'){if(wakeLockSentinel){try{wakeLockSentinel.release();}catch(e){}wakeLockSentinel=null;updateWakeLockUI();}}}
 document.querySelectorAll('.overlay').forEach(function(el){el.addEventListener('click',function(e){if(e.target===el)closeOverlay(el.id);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')['viewOverlay','addOverlay','cookOverlay'].forEach(closeOverlay);});
 
@@ -3972,6 +3971,8 @@ function checkForClippedRecipe(){
 }
 initBookmarklet();
 checkForClippedRecipe();
+updateWakeLockUI();
+updateAutoAdvanceUI();
 document.querySelector('.main').addEventListener('click',function(){
   if(window.innerWidth<900)closeSidebarMobile();
 });
@@ -3987,6 +3988,14 @@ if('serviceWorker' in navigator){
     navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('Service worker failed to register',e);});
   });
 }
+
+// When the tab becomes visible again (e.g. user switched apps and came back),
+// re-acquire the screen wake lock if Cook Mode is open and opted in.
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='visible'&&document.getElementById('cookOverlay')&&document.getElementById('cookOverlay').classList.contains('open')){
+    if(wakeLockPref&&WAKE_LOCK_SUPPORTED)acquireWakeLock();
+  }
+});
 </script>
 </div><!-- .main -->
 </body>
