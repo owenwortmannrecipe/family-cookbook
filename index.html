@@ -1212,7 +1212,7 @@ body.locked .tabbar{display:none!important}
 <!-- ADD / EDIT MODAL -->
 <div class="overlay" id="addOverlay">
   <div class="modal">
-    <div class="modal-head"><h2 id="modalTitle">New Recipe</h2><button class="x-btn" onclick="closeOverlay('addOverlay')">✕</button></div>
+    <div class="modal-head"><h2 id="modalTitle">New Recipe</h2><span id="draftStatus" style="font-size:calc(11.5px*var(--fs));color:var(--rust);font-weight:700;margin-left:10px"></span><button class="x-btn" onclick="closeOverlay('addOverlay')">✕</button></div>
     <div class="modal-body">
       <div class="form-grid">
         <div class="fg full"><label>Recipe Name *</label><input type="text" id="f_name" placeholder="e.g. Grandma's Apple Pie"></div>
@@ -1247,6 +1247,7 @@ body.locked .tabbar{display:none!important}
     </div>
     <div class="modal-foot">
       <button class="btn btn-danger btn-sm" id="deleteBtn" style="display:none;margin-right:auto" onclick="deleteRecipe()">🗑 Delete</button>
+      <button class="btn btn-sm" id="discardBtn" style="display:none;margin-right:auto" onclick="discardDraft()">🗑 Discard draft</button>
       <button class="btn" onclick="closeOverlay('addOverlay')">Cancel</button>
       <button class="btn btn-primary" onclick="saveRecipe()">💾 Save Recipe</button>
     </div>
@@ -1414,6 +1415,9 @@ body.locked .tabbar{display:none!important}
 var BACKUP_NUDGE_DAYS=30;   // show the backup reminder when the last backup is older than this
 var BACKUP_SNOOZE_DAYS=7;   // "Remind me later" hides the nudge for this long
 var recipes=[],trashedRecipes=[],editingId=null,dbReady=false,activeDiets=new Set(),favOnly=false,mineOnly=false;
+var DRAFT_KEY='recipeDraft';
+var draftSuppress=false;
+var draftTimer=null;
 var WFC=wfcParserLib(); // shared recipe parser / quantity helpers (recipe-parser.js)
 try{localStorage.removeItem('wfc_trust_until');}catch(e){} // one-time cleanup of an old leftover setting
 var _unsubRecipes=null,_unsubUsers=null;
@@ -3419,26 +3423,48 @@ function updateOptPhotosBox(){
 function openAdd(prefill){
   keepUploadedPhoto=false;editThumb='';
   editingId=null;
+  draftSuppress=true;
   document.getElementById('modalTitle').textContent='New Recipe';
   document.getElementById('deleteBtn').style.display='none';
   clearForm();
   var pname=myName();
   if(pname)document.getElementById('f_author').value=pname;
+  var restored=false;
   if(prefill){
     Object.keys(prefill).forEach(function(k){if(typeof prefill[k]==='string'){var el=document.getElementById('f_'+k);if(el)el.value=prefill[k];}});
     (prefill.ingredients||[]).forEach(function(i){i=WFC.splitCompound(i);addIng(i.name,i.qty||'',i.unit||'',i.qty2||'',i.unit2||'');});
     (prefill.steps||[]).forEach(function(s){addStep(s);});
     if(prefill.tags&&prefill.tags.length)setValue('f_tags',prefill.tags.join(', '));
+    restored=true;
+  }else{
+    var draft=null;
+    try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(e){}
+    if(draft&&draft.mode==='new'&&draft.fields){
+      Object.keys(draft.fields).forEach(function(id){setValue(id,draft.fields[id]);});
+      (draft.ingredients||[]).forEach(function(i){addIng(i.name,i.qty||'',i.unit||'',i.qty2||'',i.unit2||'');});
+      (draft.steps||[]).forEach(function(s){addStep(s);});
+      if(draft.pendingPhotoData)pendingPhotoData=draft.pendingPhotoData;
+      if(draft.keepUploadedPhoto)keepUploadedPhoto=true;
+      if(draft.editThumb)editThumb=draft.editThumb;
+      previewPhoto();
+      restored=true;
+      setTimeout(function(){showToast('📝 Restored your unsaved recipe draft');},60);
+    }
   }
   if(!document.querySelectorAll('.ing-row').length){addIng();addIng();addIng();}
   if(!document.querySelectorAll('.step-row').length){addStep();addStep();}
   updateDietPreview();
+  var discBtn=document.getElementById('discardBtn');
+  if(discBtn)discBtn.style.display=restored?'':'none';
+  draftSuppress=false;
+  if(restored)scheduleDraftSave();else setDraftStatus('');
   openOverlay('addOverlay');
   document.getElementById('addOverlay').scrollTop=0;
 }
 function openEdit(id){
   var r=recipes.find(function(x){return x.id===id;});if(!r)return;
   editingId=id;
+  draftSuppress=true;
   document.getElementById('modalTitle').textContent='Edit Recipe';
   document.getElementById('deleteBtn').style.display='';
   clearForm();
@@ -3454,6 +3480,29 @@ function openEdit(id){
   (r.steps||[]).forEach(function(s){addStep(s);});
   if(!(r.steps||[]).length)addStep();
   updateDietPreview();
+  var draft=null,restored=false;
+  try{draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(e){}
+  if(draft&&draft.mode==='edit'&&draft.id===id&&draft.fields){
+    Object.keys(draft.fields).forEach(function(fid){setValue(fid,draft.fields[fid]);});
+    document.getElementById('ingList').innerHTML='';
+    (draft.ingredients||[]).forEach(function(i){addIng(i.name,i.qty||'',i.unit||'',i.qty2||'',i.unit2||'');});
+    if(!document.querySelectorAll('.ing-row').length)addIng();
+    document.getElementById('stepList').innerHTML='';endStepDrag();
+    (draft.steps||[]).forEach(function(s){addStep(s);});
+    if(!document.querySelectorAll('.step-row').length)addStep();
+    if(draft.pendingPhotoData)pendingPhotoData=draft.pendingPhotoData;
+    keepUploadedPhoto=!!draft.keepUploadedPhoto;
+    editThumb=draft.editThumb||'';
+    previewPhoto();
+    updateDietPreview();
+    restored=true;
+    setTimeout(function(){showToast('📝 Restored your unsaved edits');},60);
+  }
+  var discBtn=document.getElementById('discardBtn');
+  if(discBtn)discBtn.style.display=restored?'':'none';
+  draftSuppress=false;
+  setDraftStatus('');
+  if(restored)scheduleDraftSave();
   openOverlay('addOverlay');
   document.getElementById('addOverlay').scrollTop=0;
 }
@@ -3465,6 +3514,45 @@ function clearForm(){
   var pf=document.getElementById('f_photoFile');if(pf)pf.value='';
   pendingPhotoData=null;previewPhoto();
   updateDietPreview();
+}
+function setDraftStatus(msg){
+  var el=document.getElementById('draftStatus');
+  if(el)el.textContent=msg||'';
+}
+function captureFormDraft(){
+  if(draftSuppress)return;
+  var fields={};
+  ['f_name','f_author','f_servings','f_active','f_passive','f_photo','f_desc','f_pairings','f_tags','f_cal','f_protein','f_carbs','f_fat','f_cat','f_cuisine','f_pan'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)fields[id]=el.value;
+  });
+  var ings=Array.prototype.map.call(document.querySelectorAll('.ing-row'),function(r){
+    return {name:r.querySelector('.ing-name').value.trim(),qty:r.querySelector('.ing-qty').value.trim(),unit:r.querySelector('.ing-unit').value.trim(),qty2:r.querySelector('.ing-qty2')?r.querySelector('.ing-qty2').value.trim():'',unit2:r.querySelector('.ing-unit2')?r.querySelector('.ing-unit2').value.trim():''};
+  }).filter(function(i){return i.name;});
+  var steps=Array.prototype.map.call(document.querySelectorAll('#stepList textarea'),function(t){return t.value.trim();}).filter(Boolean);
+  var draft={mode:editingId?'edit':'new',id:editingId||null,fields:fields,ingredients:ings,steps:steps};
+  if(pendingPhotoData)draft.pendingPhotoData=pendingPhotoData;
+  if(keepUploadedPhoto)draft.keepUploadedPhoto=true;
+  if(editThumb)draft.editThumb=editThumb;
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(draft));}catch(e){}
+  setDraftStatus('Draft saved');
+  var discBtn=document.getElementById('discardBtn');if(discBtn)discBtn.style.display='';
+}
+function scheduleDraftSave(){
+  if(draftTimer)clearTimeout(draftTimer);
+  draftTimer=setTimeout(captureFormDraft,700);
+}
+function clearDraft(){
+  try{localStorage.removeItem(DRAFT_KEY);}catch(e){}
+  setDraftStatus('');
+  if(draftTimer){clearTimeout(draftTimer);draftTimer=null;}
+  var discBtn=document.getElementById('discardBtn');if(discBtn)discBtn.style.display='none';
+}
+function discardDraft(){
+  if(!confirm('Discard this unsaved draft? Your edits in this form will be lost.'))return;
+  clearDraft();
+  if(editingId){openEdit(editingId);}else{openAdd();}
+  showToast('🗑 Draft discarded');
 }
 function toggleIngPlus(btn){var row=btn.closest('.ing-row'),box=row.querySelector('.ing-plus');box.hidden=!box.hidden;if(!box.hidden)row.querySelector('.ing-qty2').focus();}
 function addIng(name,qty,unit,qty2,unit2){
@@ -3603,11 +3691,12 @@ async function saveRecipe(){
     showToast(photoFailed?'⚠️ Recipe saved, but the full photo could not be saved — edit it and add the photo again':(editingId?'✅ Recipe updated!':'✅ Recipe saved for the whole family!'));
     pendingPhotoData=null;keepUploadedPhoto=false;
     closeOverlay('addOverlay');
+    clearDraft();
   }catch(e){console.error(e);showToast('❌ Save failed — check your connection');setSyncStatus('error');}
 }
 async function deleteRecipe(){
   if(!editingId||!confirm('Move this recipe to Trash? You can restore it later.'))return;
-  try{var fns=window._fns;await fns.updateDoc(fns.doc(window._db,'recipes',editingId),{deleted:true,deletedAt:new Date().toISOString()});showToast('🗑 Moved to Trash');closeOverlay('addOverlay');}
+  try{var fns=window._fns;await fns.updateDoc(fns.doc(window._db,'recipes',editingId),{deleted:true,deletedAt:new Date().toISOString()});showToast('🗑 Moved to Trash');closeOverlay('addOverlay');clearDraft();}
   catch(e){console.error(e);showToast('❌ Delete failed');}
 }
 
@@ -3916,6 +4005,19 @@ function openOverlay(id){document.getElementById(id).classList.add('open');docum
 function closeOverlay(id){if(document.body.classList.contains('locked')&&(id==='acctOverlay'||id==='pendingOverlay'))return;document.getElementById(id).classList.remove('open');document.body.style.overflow='';if(id==='cookOverlay'){if(wakeLockSentinel){try{wakeLockSentinel.release();}catch(e){}wakeLockSentinel=null;updateWakeLockUI();}}}
 document.querySelectorAll('.overlay').forEach(function(el){el.addEventListener('click',function(e){if(e.target===el)closeOverlay(el.id);});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')['viewOverlay','addOverlay','cookOverlay'].forEach(closeOverlay);});
+
+// Autosave drafts while the add/edit recipe modal is open so unsaved changes
+// survive a refresh or closing the tab. Only runs inside the modal.
+(function(){
+  var ov=document.getElementById('addOverlay');
+  if(!ov)return;
+  ov.addEventListener('input',function(){if(!draftSuppress)scheduleDraftSave();});
+  ov.addEventListener('change',function(){if(!draftSuppress)scheduleDraftSave();});
+  // Flush synchronously if the tab is closed/refreshed mid-debounce.
+  window.addEventListener('beforeunload',function(){
+    if(!draftSuppress&&ov.classList.contains('open'))captureFormDraft();
+  });
+})();
 
 var toastTimer;
 function showToast(msg){var t=document.getElementById('toast');
