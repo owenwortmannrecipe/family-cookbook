@@ -9,7 +9,7 @@
 <meta property="og:description" content="A shared collection of Wortmann family recipes.">
 <meta property="og:image" content="icons/icon-512.png">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#1C2723">
+<meta name="theme-color" content="#2C2416">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="icon" href="icons/favicon.ico">
@@ -78,7 +78,7 @@
   });
 </script>
 <style>
-:root{--parchment:#F7F8F7;--parchment2:#EEF1EF;--warm:#FFFFFF;--ink:#1C2723;--ink2:#44524C;--ink3:#66736D;--rust:#1F5C46;--rust2:#7FB39E;--rust-pale:#EAF3EF;--green:#3A6B4A;--green-pale:#E8F4EC;--blue:#2C5282;--blue-pale:#EBF2FB;--red:#9B2626;--red-pale:#FDEAEA;--purple:#5B21B6;--purple-pale:#EDE9FE;--border:#DDE3E0;--border2:#C3CCC8;--sidebar:clamp(236px,15vw,278px);--fs:1;--sz:1;--r:8px;--rs:6px}
+:root{--parchment:#F9F4EC;--parchment2:#F2EAD8;--warm:#FFFDF8;--ink:#2C2416;--ink2:#5C4F38;--ink3:#9C8B6E;--rust:#C0622A;--rust2:#E8946A;--rust-pale:#FDF0E8;--green:#3A6B4A;--green-pale:#E8F4EC;--blue:#2C5282;--blue-pale:#EBF2FB;--red:#9B2626;--red-pale:#FDEAEA;--purple:#5B21B6;--purple-pale:#EDE9FE;--border:#E0D5C0;--border2:#C8BAA0;--sidebar:clamp(236px,15vw,278px);--fs:1;--sz:1;--r:8px;--rs:6px}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Source Sans 3',sans-serif;background:var(--parchment);color:var(--ink);min-height:100vh;font-size:calc(15px*var(--fs));line-height:1.65;display:flex}
 .sidebar{width:var(--sidebar);background:var(--ink);color:var(--parchment);position:fixed;top:0;left:0;height:100vh;z-index:200;display:flex;flex-direction:column;overflow-y:auto;transition:transform .25s}
@@ -89,7 +89,7 @@ body{font-family:'Source Sans 3',sans-serif;background:var(--parchment);color:va
 .nav-sec{font-size:calc(10px*var(--fs));font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.28);padding:.65rem 1.3rem .2rem}
 .nav-item{display:flex;align-items:center;gap:8px;padding:.55rem 1.3rem;font-size:calc(13px*var(--fs));font-weight:600;color:rgba(255,255,255,.68);cursor:pointer;transition:all .15s;border-left:3px solid transparent}
 .nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
-.nav-item.active{background:rgba(127,179,158,.2);color:var(--rust2);border-left-color:var(--rust2)}
+.nav-item.active{background:rgba(192,98,42,.2);color:var(--rust2);border-left-color:var(--rust2)}
 .nav-item .ic{font-size:calc(15px*var(--fs));width:19px;text-align:center;flex-shrink:0}
 .sb-foot{padding:.8rem 1.3rem;border-top:1px solid rgba(255,255,255,.1)}
 .sync-row{display:flex;align-items:center;gap:7px;margin-bottom:.35rem;font-size:calc(12px*var(--fs));opacity:.75}
@@ -270,7 +270,7 @@ kbd{background:var(--ink);color:var(--parchment);border-radius:4px;padding:1px 6
 .done-card h4{font-family:'Source Serif 4',serif;font-size:calc(13.5px*var(--fs));font-weight:600;margin-bottom:4px}
 .done-card .temp{font-size:calc(17px*var(--fs));font-weight:700;font-family:'Source Serif 4',serif}
 .done-card .desc{font-size:calc(11px*var(--fs));margin-top:3px;opacity:.75}
-.done-card.recommended{border-color:var(--rust);box-shadow:0 0 0 3px rgba(127,179,158,.15)}
+.done-card.recommended{border-color:var(--rust);box-shadow:0 0 0 3px rgba(192,98,42,.15)}
 .d-rare{background:#FEE2E2;color:#991B1B}.d-medR{background:#FED7AA;color:#9A3412}.d-med{background:#FEF3C7;color:#92400E}.d-medW{background:#D1FAE5;color:#065F46}.d-well{background:#E0F2FE;color:#0C4A6E}
 .safe-temps{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:1rem}
 .safe-card{border-radius:var(--r);padding:1rem 1.2rem;display:flex;align-items:center;gap:12px}
@@ -659,7 +659,7 @@ body.locked .tabbar{display:none!important}
 .al-drop summary{cursor:pointer;list-style:none;padding:8px 14px;border:1px solid var(--border2);border-radius:var(--rs);background:var(--warm);font-weight:600}
 .al-drop summary::-webkit-details-marker{display:none}
 .al-drop summary::after{content:' ▾'}
-.al-menu{position:absolute;z-index:50;top:calc(100% + 4px);left:0;width:270px;max-height:60vh;overflow-y:auto;padding:.6rem .9rem;background:var(--warm);border:1px solid var(--border2);border-radius:var(--r);box-shadow:0 8px 24px rgba(28,39,35,.14)}
+.al-menu{position:absolute;z-index:50;top:calc(100% + 4px);left:0;width:270px;max-height:60vh;overflow-y:auto;padding:.6rem .9rem;background:var(--warm);border:1px solid var(--border2);border-radius:var(--r);box-shadow:0 8px 24px rgba(44,36,22,.14)}
 .al-head{font-weight:700;margin:.3rem 0}
 .al-opt{display:flex;gap:10px;align-items:center;padding:6px 0;cursor:pointer}
 .al-opt input{width:18px;height:18px;accent-color:var(--rust)}
@@ -712,7 +712,7 @@ body.locked .tabbar{display:none!important}
     <div class="toolbar">
       <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg><input class="search-input" id="searchInput" placeholder="Search recipes, ingredients, cuisine…" oninput="renderCards()"></div>
       <button class="btn btn-sm phone-only" id="filtersBtn" onclick="openFilters()">Filters<span class="fbadge" id="filtersBadge" hidden>0</span></button>
-      <div class="tb-selects" id="tbSelects"><select class="filter-select" id="catFilter" onchange="renderCards()"><option value="">All Categories</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Dessert</option><option>Snack</option><option>Soup</option><option>Salad</option><option>Baking</option><option>Drink</option><option>Side Dish</option><option>Appetizer</option><option>Other</option></select>
+      <div class="tb-selects" id="tbSelects"><select class="filter-select" id="catFilter" onchange="renderCards()"><option value="">All Categories</option><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Dessert</option><option>Snack</option><option>Soup</option><option>Salad</option><option>Baking</option><option>Drink</option><option>Side Dish</option><option>Sauce</option><option>Appetizer</option><option>Other</option></select>
       <select class="filter-select" id="cuisineFilter" onchange="renderCards()"><option value="">All Cuisines</option><option>American</option><option>Southern</option><option>Italian</option><option>Mexican</option><option>Asian</option><option>French</option><option>Mediterranean</option><option>Indian</option><option>German</option><option>Greek</option><option>Japanese</option><option>Chinese</option><option>Thai</option><option>Middle Eastern</option><option>Other</option></select>
       <select class="filter-select" id="sortFilter" onchange="renderCards()"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="az">Name A–Z</option><option value="cal_asc">Calories ↑</option><option value="cal_desc">Calories ↓</option></select></div>
       <span class="recipe-count" id="recipeCount">Loading…</span><button class="btn btn-sm" id="browseToggle" onclick="toggleBrowseGrid()" title="Switch between sliding rows and one big grid">▦<span class="bt-l"> Grid view</span></button>
@@ -873,10 +873,10 @@ body.locked .tabbar{display:none!important}
       <div class="flavor-card"><div class="flavor-head" style="background:#EFF6FF;color:#1E40AF">Salty</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Sweet (suppresses bitterness, amplifies sweet)</li><li>Fatty (cuts richness, brightens flavor)</li><li>Sour (amplifies both)</li><li>Umami (deepens savory notes)</li></ul><p><strong>Tames:</strong> Bitterness, flatness in any dish</p><p><strong>Classic:</strong> Parmesan on pasta, miso in soup, anchovies in sauces</p></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#FEF9C3;color:#854D0E">Sour / Acid</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Fatty (acid cuts fat — lemon on fish, vinegar in mayo)</li><li>Sweet (balance — citrus desserts, fruit tarts)</li><li>Salty (amplifies both)</li><li>Rich dishes (brightens and lifts heaviness)</li></ul><p><strong>Tames:</strong> Richness, heaviness, excessive sweetness</p><p><strong>Classic:</strong> Lemon on chicken, vinegar in braises, lime in tacos</p></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#F0FDF4;color:#166534">Bitter</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Sweet (contrast — coffee &amp; chocolate, radicchio &amp; balsamic)</li><li>Fatty (richness softens bitterness)</li><li>Salty (reduces perceived bitterness)</li></ul><p><strong>Tames:</strong> Excessive sweetness, richness</p><p><strong>Classic:</strong> Dark chocolate in chili, arugula with rich meats, coffee rubs on pork</p></div></div>
-      <div class="flavor-card"><div class="flavor-head" style="background:#EAF3EF;color:#9A3412">Umami (Savory)</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Salty (synergistic — both deepen savory)</li><li>Fatty (richness amplifies umami depth)</li><li>Other umami sources (stack them: parmesan + mushrooms + tomato)</li></ul><p><strong>Tames:</strong> Flatness, one-dimensionality</p><p><strong>Classic:</strong> Mushrooms + soy sauce, parmesan rind in soup, fish sauce in Thai dishes</p></div></div>
+      <div class="flavor-card"><div class="flavor-head" style="background:#FDF0E8;color:#9A3412">Umami (Savory)</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Salty (synergistic — both deepen savory)</li><li>Fatty (richness amplifies umami depth)</li><li>Other umami sources (stack them: parmesan + mushrooms + tomato)</li></ul><p><strong>Tames:</strong> Flatness, one-dimensionality</p><p><strong>Classic:</strong> Mushrooms + soy sauce, parmesan rind in soup, fish sauce in Thai dishes</p></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#FDE8F0;color:#9B2626">Fatty / Rich</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Acid (essential — fat needs brightness to not feel heavy)</li><li>Salty (amplifies richness)</li><li>Bitter (contrast and balance)</li><li>Spicy (fat carries and softens heat)</li></ul><p><strong>Tames:</strong> Sharpness, excessive acid, aggressive spice</p><p><strong>Classic:</strong> Butter + lemon, cream sauce + white wine, brie + apple</p></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#EDE9FE;color:#5B21B6">Spicy / Heat</div><div class="flavor-body"><p><strong>Pairs with:</strong></p><ul><li>Fatty (dairy tames capsaicin — yogurt, cream, butter)</li><li>Sweet (honey hot sauce, Thai chili-mango)</li><li>Acid (lime + chili is a classic)</li></ul><p><strong>Tames:</strong> Richness can feel flat without contrast</p><p><strong>Classic:</strong> Chili + chocolate, hot sauce + butter, sriracha + honey</p></div></div>
-      <div class="flavor-card"><div class="flavor-head" style="background:#F7F8F7;color:#44524C">Herbal &amp; Aromatic</div><div class="flavor-body"><p><strong>Classic herb pairings:</strong></p><ul><li><strong>Basil</strong> → tomato, garlic, mozzarella</li><li><strong>Tarragon</strong> → chicken, eggs, cream (Julia Child's favorite)</li><li><strong>Thyme</strong> → mushrooms, pork, root vegetables</li><li><strong>Rosemary</strong> → lamb, potatoes, focaccia</li><li><strong>Dill</strong> → fish, cucumbers, sour cream</li><li><strong>Sage</strong> → butter, pork, winter squash</li></ul></div></div>
+      <div class="flavor-card"><div class="flavor-head" style="background:#F9F4EC;color:#5C4F38">Herbal &amp; Aromatic</div><div class="flavor-body"><p><strong>Classic herb pairings:</strong></p><ul><li><strong>Basil</strong> → tomato, garlic, mozzarella</li><li><strong>Tarragon</strong> → chicken, eggs, cream (Julia Child's favorite)</li><li><strong>Thyme</strong> → mushrooms, pork, root vegetables</li><li><strong>Rosemary</strong> → lamb, potatoes, focaccia</li><li><strong>Dill</strong> → fish, cucumbers, sour cream</li><li><strong>Sage</strong> → butter, pork, winter squash</li></ul></div></div>
     </div>
     <h2>The "Fix It" Guide — When Something Tastes Off</h2>
     <div class="tip-card"><div class="tip-text"><h4>Too bland / flat</h4><p>Add salt first — always. Then try acid (lemon, vinegar). A touch of umami (soy sauce, Worcestershire, parmesan) can dramatically deepen flavor in seconds.</p></div></div>
@@ -887,7 +887,7 @@ body.locked .tabbar{display:none!important}
 <h2 class="guide-part">Wine &amp; Food Pairing</h3><p class="page-sub">General guidelines, not rules — the best pairing is the one you enjoy. But these hold up more often than not.</p>
     <div class="flavor-grid">
       <div class="flavor-card"><div class="flavor-head" style="background:#F3E9DC;color:#7A4A21">Light, Dry Whites</div><div class="flavor-body"><p>Sauvignon Blanc, Pinot Grigio, Muscadet, dry Riesling.</p><p><strong>Serve with:</strong></p><ul><li>Oysters and raw or steamed shellfish</li><li>Light fish, salads, goat cheese</li><li>Chilled to about 45–50°F</li></ul></div></div>
-      <div class="flavor-card"><div class="flavor-head" style="background:#F7F8F7;color:#44524C">Full-Bodied Whites</div><div class="flavor-body"><p>Oaked Chardonnay, white Burgundy, Viognier.</p><p><strong>Serve with:</strong></p><ul><li>Fish and poultry in cream or butter sauces</li><li>Roast chicken, lobster</li><li>Chilled to about 50–55°F</li></ul></div></div>
+      <div class="flavor-card"><div class="flavor-head" style="background:#F9F4EC;color:#5C4F38">Full-Bodied Whites</div><div class="flavor-body"><p>Oaked Chardonnay, white Burgundy, Viognier.</p><p><strong>Serve with:</strong></p><ul><li>Fish and poultry in cream or butter sauces</li><li>Roast chicken, lobster</li><li>Chilled to about 50–55°F</li></ul></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#FDE8F0;color:#9B2626">Rosé</div><div class="flavor-body"><p>Dry rosé from Provence or elsewhere.</p><p><strong>Serve with:</strong></p><ul><li>Almost anything — its versatility is the whole point</li><li>Especially good with pâté, eggs, pork, and picnic food</li><li>Chilled, like a white</li></ul></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#E8F0E9;color:#2F5233">Light-Bodied Reds</div><div class="flavor-body"><p>Pinot Noir, Beaujolais, light Bordeaux.</p><p><strong>Serve with:</strong></p><ul><li>Roast chicken and turkey, pork, salmon</li><li>Mild cheeses, casual stews</li><li>Slightly cool — around 60–65°F</li></ul></div></div>
       <div class="flavor-card"><div class="flavor-head" style="background:#EAF1F6;color:#1F4E6B">Full-Bodied Reds</div><div class="flavor-body"><p>Cabernet Sauvignon, big Burgundy, Rhône reds, Malbec.</p><p><strong>Serve with:</strong></p><ul><li>Red meat, duck, game, hearty stews</li><li>Aged, strong cheeses</li><li>Around room temperature, 65°F</li></ul></div></div>
@@ -1043,7 +1043,7 @@ body.locked .tabbar{display:none!important}
     <div class="modal-body">
       <div class="form-grid">
         <div class="fg full"><label>Recipe Name *</label><input type="text" id="f_name" placeholder="e.g. Grandma's Apple Pie"></div>
-        <div class="fg"><label>Category</label><select id="f_cat"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Dessert</option><option>Snack</option><option>Soup</option><option>Salad</option><option>Baking</option><option>Drink</option><option>Side Dish</option><option>Appetizer</option><option>Other</option></select></div>
+        <div class="fg"><label>Category</label><select id="f_cat"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Dessert</option><option>Snack</option><option>Soup</option><option>Salad</option><option>Baking</option><option>Drink</option><option>Side Dish</option><option>Sauce</option><option>Appetizer</option><option>Other</option></select></div>
         <div class="fg"><label>Cuisine</label><select id="f_cuisine"><option value="">— Select —</option><option>American</option><option>Southern</option><option>Italian</option><option>Mexican</option><option>Asian</option><option>French</option><option>Mediterranean</option><option>Indian</option><option>German</option><option>Greek</option><option>Japanese</option><option>Chinese</option><option>Thai</option><option>Middle Eastern</option><option>Other</option></select></div>
         <div class="fg"><label>Added by</label><input type="text" id="f_author" placeholder="Mom, Grandpa…"><small style="color:var(--ink3);font-size:calc(11px*var(--fs))">Filled in from your account name if you're signed in — change it if you're adding this for someone else.</small></div>
         <div class="fg"><label>Servings</label><input type="number" id="f_servings" placeholder="4" min="1"></div>
@@ -1844,7 +1844,7 @@ function updateShopBadge(){
   var tb=document.getElementById('tabShopBadge');
   if(tb){var u=shoppingList.filter(function(i){return!i.checked;}).length;tb.style.display=u?'block':'none';tb.textContent=u;}
 }
-var EMOJIS={Breakfast:"Breakfast",Lunch:"Lunch",Dinner:"Dinner",Dessert:"Dessert",Snack:"Snack",Soup:"Soup",Salad:"Salad",Baking:"Baking",Drink:"Drink","Side Dish":"Side Dish",Appetizer:"Appetizer",Other:"Recipe"};
+var EMOJIS={Breakfast:"Breakfast",Lunch:"Lunch",Dinner:"Dinner",Dessert:"Dessert",Snack:"Snack",Soup:"Soup",Salad:"Salad",Baking:"Baking",Drink:"Drink","Side Dish":"Side Dish",Sauce:"Sauce",Appetizer:"Appetizer",Other:"Recipe"};
 var DLABELS={vegan:"Vegan",vegetarian:"Veg",glutenfree:"GF",dairyfree:"DF",keto:"Keto",nutfree:"Nut-Free",eggfree:"Egg-Free",soyfree:"Soy-Free",shellfishfree:"Shellfish-Free"};
 var DLONG={vegan:"Vegan",vegetarian:"Vegetarian",glutenfree:"Gluten-Free",dairyfree:"Dairy-Free",keto:"Keto",nutfree:"Nut-Free (peanuts & tree nuts)",eggfree:"Egg-Free",soyfree:"Soy-Free",shellfishfree:"Shellfish-Free"};
 var DCLS={vegan:"dt-vegan",vegetarian:"dt-vegetarian",glutenfree:"dt-glutenfree",dairyfree:"dt-dairyfree",keto:"dt-keto",nutfree:"dt-nutfree",eggfree:"dt-eggfree",soyfree:"dt-soyfree",shellfishfree:"dt-shellfishfree"};
@@ -2033,12 +2033,12 @@ document.addEventListener('click',function(e){var d=document.getElementById('all
 document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('allergyDrop').open=false;});
 
 /* ===== Netflix-style browsing: one sliding row per category ===== */
-var CAT_ORDER=['Breakfast','Lunch','Dinner','Appetizer','Soup','Salad','Side Dish','Baking','Dessert','Snack','Drink','Other'];
+var CAT_ORDER=['Breakfast','Lunch','Dinner','Appetizer','Soup','Salad','Side Dish','Sauce','Baking','Dessert','Snack','Drink','Other'];
 var rowOpen={},browseGrid=false;
 try{browseGrid=localStorage.getItem('wfc_browse_grid')==='1';}catch(e){}
 function rowIsOpen(id,catChosen){var v=rowOpen[id];return v!==undefined?v:(browseGrid||catChosen);}
 function cardHtml(r,i){
-    var diets=(isMine(r)?'<span class="diet-tag mine-tag">Yours</span>':'')+dietsShown(r,false).map(function(d){return '<span class="diet-tag '+(DCLS[d]||'')+'">'+(DLABELS[d]||d)+'</span>';}).join('');
+    var diets=(isMine(r)?'<span class="diet-tag mine-tag">Yours</span>':'');
     return '<div class="recipe-card" data-id="'+r.id+'" style="animation-delay:'+i*.04+'s" onclick="viewRecipe(\''+r.id+'\')">'+
       (cardSrc(r)?'<img class="card-img" loading="lazy" decoding="async" src="'+h(cardSrc(r))+'" alt="'+h(r.name)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'">':'')+
       '<div class="card-ph" style="'+(cardSrc(r)?'display:none':'')+'">'+(EMOJIS[r.category]||'Recipe')+'</div>'+
@@ -2173,7 +2173,7 @@ function viewRecipe(id,scale,metric){
   var siList=(r.ingredients||[]).map(scaleIng),massN=siList.filter(function(x){return x.mass;}).length;
   var mArg=(m==='mass')?"'mass'":String(!!m);
 
-  var diets=(isMine(r)?'<span class="diet-tag mine-tag" style="font-size:calc(11.5px*var(--fs));padding:2px 8px">Yours</span>':'')+dietsShown(r,true).map(function(d){return '<span class="diet-tag '+(DCLS[d]||'')+'" style="font-size:calc(11.5px*var(--fs));padding:2px 8px">'+(DLABELS[d]||d)+'</span>';}).join('');
+  var diets=(isMine(r)?'<span class="diet-tag mine-tag" style="font-size:calc(11.5px*var(--fs));padding:2px 8px">Yours</span>':'');
   var tagPills=(r.tags||[]).length?'<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:6px">'+r.tags.map(function(t){return'<span class="tag-pill" data-tag="'+h(t)+'" onclick="filterByTag(this.dataset.tag)">#'+h(t)+'</span>';}).join('')+'</div>':'';
   var pairs=(r.pairings||'').split(',').map(function(p){return p.trim();}).filter(Boolean);
   var scaledServings=Math.round(base*s*4)/4;
@@ -3513,18 +3513,18 @@ function ingLineHtml(ing){
 // section (equipment, terminology, measures, temperatures, knife work, and
 // wine pairing), styled to match the book's front matter.
 function pdfReferenceChapters(){
-  var S='font-size:13px;line-height:1.85;color:#44524C;margin-bottom:10px';
-  var H3='font-family:Georgia,serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;color:#1C2723';
+  var S='font-size:13px;line-height:1.85;color:#5C4F38;margin-bottom:10px';
+  var H3='font-family:Georgia,serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px;color:#2C2416';
   var chapters=[];
   chapters.push({title:'Measures & Temperatures',sub:'Mesures et Températures',body:
     '<table style="width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:14px">'+
     [['1 Tbsp','3 tsp / 15 ml'],['¼ cup','4 Tbsp / 60 ml'],['1 cup','16 Tbsp / 240 ml'],['1 lb','16 oz / 454 g'],['1 kg','2.2 lb']]
-    .map(function(d,i){return '<tr style="border-bottom:'+(i===4?'none':'1px solid #DDE3E0')+'"><td style="padding:4px 10px 4px 0;font-weight:700">'+d[0]+'</td><td style="padding:4px 0;color:#44524C">'+d[1]+'</td></tr>';}).join('')+
+    .map(function(d,i){return '<tr style="border-bottom:'+(i===4?'none':'1px solid #E0D5C0')+'"><td style="padding:4px 10px 4px 0;font-weight:700">'+d[0]+'</td><td style="padding:4px 0;color:#5C4F38">'+d[1]+'</td></tr>';}).join('')+
     '</table>'+
     '<div style="'+H3+'">Oven Temperatures</div>'+
     '<table style="width:100%;border-collapse:collapse;font-size:12.5px">'+
     [['325°F','165°C — slow'],['350°F','175°C — moderate'],['400°F','200°C — hot'],['450°F','230°C — very hot']]
-    .map(function(d,i){return '<tr style="border-bottom:'+(i===3?'none':'1px solid #DDE3E0')+'"><td style="padding:4px 10px 4px 0;font-weight:700">'+d[0]+'</td><td style="padding:4px 0;color:#44524C">'+d[1]+'</td></tr>';}).join('')+
+    .map(function(d,i){return '<tr style="border-bottom:'+(i===3?'none':'1px solid #E0D5C0')+'"><td style="padding:4px 10px 4px 0;font-weight:700">'+d[0]+'</td><td style="padding:4px 0;color:#5C4F38">'+d[1]+'</td></tr>';}).join('')+
     '</table>'+
     '<p style="'+S+';margin-top:10px">To convert Fahrenheit to Celsius: subtract 32, multiply by 5, divide by 9.</p>'});
   chapters.push({title:'Wine & Food',sub:'Le Vin et la Cuisine',body:
@@ -3535,35 +3535,35 @@ function pdfReferenceChapters(){
      ['Light reds','Roast chicken and turkey, pork, salmon'],
      ['Full-bodied reds','Red meat, duck, game, aged cheese'],
      ['Sweet wines','Desserts, fruit tarts, strong blue cheese']]
-    .map(function(d,i){return '<tr style="border-bottom:'+(i===5?'none':'1px solid #DDE3E0')+'"><td style="padding:5px 10px 5px 0;font-weight:700;white-space:nowrap;vertical-align:top">'+d[0]+'</td><td style="padding:5px 0;color:#44524C;vertical-align:top">'+d[1]+'</td></tr>';}).join('')+
+    .map(function(d,i){return '<tr style="border-bottom:'+(i===5?'none':'1px solid #E0D5C0')+'"><td style="padding:5px 10px 5px 0;font-weight:700;white-space:nowrap;vertical-align:top">'+d[0]+'</td><td style="padding:5px 0;color:#5C4F38;vertical-align:top">'+d[1]+'</td></tr>';}).join('')+
     '</table>'+
     '<p style="'+S+';margin-top:10px">Match weight to weight — a delicate dish is overpowered by a big red, and a rich one flattens a light wine. Only cook with a bottle good enough to drink.</p>'});
   return chapters;
 }
 
 function buildCookbookHtml(){
-  var CAT_ORDER=['Breakfast','Appetizer','Soup','Salad','Side Dish','Dinner','Baking','Dessert','Snack','Drink'];
+  var CAT_ORDER=['Breakfast','Appetizer','Soup','Salad','Side Dish','Sauce','Dinner','Baking','Dessert','Snack','Drink'];
   var sorted=recipes.slice().sort(function(a,b){return(a.name||'').localeCompare(b.name||'');});
   // Title page
   var out='<div style="text-align:center;padding:110px 0 40px;page-break-after:always">'+
     fleuron(16)+
     '<h1 style="font-size:32px;font-weight:700;letter-spacing:2px;margin:28px 0 8px;text-transform:uppercase;font-family:Georgia,serif">Wortmann Family Cookbook</h1>'+
-    '<p style="font-size:15px;color:#66736D;font-style:italic;margin-bottom:10px">A collection of recipes passed down through generations</p>'+
+    '<p style="font-size:15px;color:#9C8B6E;font-style:italic;margin-bottom:10px">A collection of recipes passed down through generations</p>'+
     fleuron(10)+
-    '<p style="font-size:12px;color:#66736D;margin-top:30px">'+recipes.length+' recipes · '+new Date().getFullYear()+'</p></div>';
+    '<p style="font-size:12px;color:#9C8B6E;margin-top:30px">'+recipes.length+' recipes · '+new Date().getFullYear()+'</p></div>';
 
   // Preface
   out+='<div style="page-break-after:always;padding-top:60px">'+
     '<h2 style="font-size:24px;font-weight:700;text-align:center;margin-bottom:6px;font-family:Georgia,serif;letter-spacing:1px">PREFACE</h2>'+
     fleuron(8)+
-    '<p style="line-height:1.9;color:#44524C;margin:20px 0 12px;font-size:14px">This cookbook is a living document — a collection of recipes that have nourished and brought joy to the Wortmann family. Some were passed down through generations, others discovered along the way. All were made with love.</p>'+
-    '<p style="line-height:1.9;color:#44524C;font-style:italic;font-size:14px;text-align:center;margin-top:24px">"The secret ingredient is always love."</p></div>';
+    '<p style="line-height:1.9;color:#5C4F38;margin:20px 0 12px;font-size:14px">This cookbook is a living document — a collection of recipes that have nourished and brought joy to the Wortmann family. Some were passed down through generations, others discovered along the way. All were made with love.</p>'+
+    '<p style="line-height:1.9;color:#5C4F38;font-style:italic;font-size:14px;text-align:center;margin-top:24px">"The secret ingredient is always love."</p></div>';
 
   // Reference chapters (Kitchen Notes) — front matter, styled like the book's own
   pdfReferenceChapters().forEach(function(ch){
     out+='<div style="page-break-after:always;padding-top:50px">'+
       '<h2 style="font-size:22px;font-weight:700;text-align:center;margin-bottom:2px;font-family:Georgia,serif;letter-spacing:1px">'+pdfSmallCaps(ch.title)+'</h2>'+
-      '<p style="text-align:center;font-style:italic;color:#66736D;font-size:13px;margin-bottom:22px">'+h(ch.sub)+'</p>'+
+      '<p style="text-align:center;font-style:italic;color:#9C8B6E;font-size:13px;margin-bottom:22px">'+h(ch.sub)+'</p>'+
       ch.body+'</div>';
   });
 
@@ -3576,8 +3576,8 @@ function buildCookbookHtml(){
     return ia!==ib?ia-ib:a.localeCompare(b);
   });
   catKeys.forEach(function(cat){
-    out+='<div style="margin:16px 0 10px"><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#66736D;margin-bottom:6px;border-bottom:1px solid #C3CCC8;padding-bottom:4px">'+h(cat)+'</div>';
-    bycat[cat].forEach(function(r){out+='<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:13.5px;border-bottom:1px dotted #DDE3E0"><span>'+h(r.name)+'</span>'+(r.author?'<span style="color:#66736D;font-style:italic;margin-left:8px">'+h(r.author)+'</span>':'')+'</div>';});
+    out+='<div style="margin:16px 0 10px"><div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#9C8B6E;margin-bottom:6px;border-bottom:1px solid #C8BAA0;padding-bottom:4px">'+h(cat)+'</div>';
+    bycat[cat].forEach(function(r){out+='<div style="display:flex;justify-content:space-between;padding:3px 0;font-size:13.5px;border-bottom:1px dotted #E0D5C0"><span>'+h(r.name)+'</span>'+(r.author?'<span style="color:#9C8B6E;font-style:italic;margin-left:8px">'+h(r.author)+'</span>':'')+'</div>';});
     out+='</div>';
   });
   out+='</div>';
@@ -3587,28 +3587,28 @@ function buildCookbookHtml(){
   catKeys.forEach(function(cat){
     chapNum++;
     out+='<div style="page-break-after:always;padding-top:130px;text-align:center">'+
-      '<p style="font-size:12px;letter-spacing:2px;color:#66736D;margin-bottom:10px">CHAPTER '+chapNum+'</p>'+
+      '<p style="font-size:12px;letter-spacing:2px;color:#9C8B6E;margin-bottom:10px">CHAPTER '+chapNum+'</p>'+
       '<h2 style="font-size:30px;font-weight:700;text-transform:uppercase;letter-spacing:2px;font-family:Georgia,serif;margin-bottom:14px">'+h(cat)+'</h2>'+
       fleuron(10)+'</div>';
     bycat[cat].forEach(function(r){
       out+='<div style="margin-bottom:40px">';
-      out+='<div style="page-break-inside:avoid;text-align:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #DDE3E0">'+
-        '<p style="font-size:11px;letter-spacing:1.5px;color:#66736D;text-transform:uppercase;margin-bottom:6px">'+h(cat)+'</p>'+
+      out+='<div style="page-break-inside:avoid;text-align:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #E0D5C0">'+
+        '<p style="font-size:11px;letter-spacing:1.5px;color:#9C8B6E;text-transform:uppercase;margin-bottom:6px">'+h(cat)+'</p>'+
         '<h2 style="font-family:Georgia,serif;font-size:21px;font-weight:700;font-style:italic;margin-bottom:6px">'+h(r.name)+'</h2>'+
-        (r.description?'<p style="font-size:12.5px;color:#66736D;font-style:italic;margin-bottom:6px;max-width:520px;margin-left:auto;margin-right:auto">"'+h(r.description.slice(0,180))+'"</p>':'')+
-        '<p style="font-size:12px;color:#66736D">'+([r.cuisine,r.servings?'For '+h(String(r.servings))+' people':'',r.pan&&PAN_BY_KEY[r.pan]?'Pan: '+h(PAN_BY_KEY[r.pan].l):'',r.author?'By '+h(r.author):''].filter(Boolean).join(' · '))+'</p>'+
-        ((r.active||r.passive)?'<p style="font-size:11.5px;color:#66736D;margin-top:2px">'+(r.active?'Active '+h(String(r.active))+' min':'')+(r.active&&r.passive?' · ':'')+(r.passive?'Passive '+h(String(r.passive))+' min':'')+'</p>':'')+
-        ((r.cal||r.protein||r.carbs||r.fat)?'<p style="font-size:11px;color:#66736D;margin-top:2px">Per serving: '+([r.cal&&r.cal+' kcal',r.protein&&r.protein+'g protein',r.carbs&&r.carbs+'g carbs',r.fat&&r.fat+'g fat'].filter(Boolean).join(' · '))+'</p>':'')+
+        (r.description?'<p style="font-size:12.5px;color:#9C8B6E;font-style:italic;margin-bottom:6px;max-width:520px;margin-left:auto;margin-right:auto">"'+h(r.description.slice(0,180))+'"</p>':'')+
+        '<p style="font-size:12px;color:#9C8B6E">'+([r.cuisine,r.servings?'For '+h(String(r.servings))+' people':'',r.pan&&PAN_BY_KEY[r.pan]?'Pan: '+h(PAN_BY_KEY[r.pan].l):'',r.author?'By '+h(r.author):''].filter(Boolean).join(' · '))+'</p>'+
+        ((r.active||r.passive)?'<p style="font-size:11.5px;color:#9C8B6E;margin-top:2px">'+(r.active?'Active '+h(String(r.active))+' min':'')+(r.active&&r.passive?' · ':'')+(r.passive?'Passive '+h(String(r.passive))+' min':'')+'</p>':'')+
+        ((r.cal||r.protein||r.carbs||r.fat)?'<p style="font-size:11px;color:#9C8B6E;margin-top:2px">Per serving: '+([r.cal&&r.cal+' kcal',r.protein&&r.protein+'g protein',r.carbs&&r.carbs+'g carbs',r.fat&&r.fat+'g fat'].filter(Boolean).join(' · '))+'</p>':'')+
         '</div>';
       var steps=r.steps||[];var ings=r.ingredients||[];
       if(steps.length){
         var rows=pairIngredientsToSteps(ings,steps);
         out+='<table style="width:100%;border-collapse:collapse;margin-bottom:6px">';
         rows.forEach(function(row,i){
-          var border=i===rows.length-1?'none':'1px solid #DDE3E0';
+          var border=i===rows.length-1?'none':'1px solid #E0D5C0';
           out+='<tr style="vertical-align:top">'+
             '<td style="width:34%;padding:9px 14px 9px 0;font-size:12.5px;border-bottom:'+border+';line-height:1.5">'+(row.ings.length?row.ings.map(ingLineHtml).join(''):'')+'</td>'+
-            '<td style="width:66%;padding:9px 0;font-size:13px;border-bottom:'+border+';line-height:1.75;color:#44524C"><span style="color:#1F5C46;font-weight:700;margin-right:6px">'+(i+1)+'.</span>'+h(row.step)+'</td></tr>';
+            '<td style="width:66%;padding:9px 0;font-size:13px;border-bottom:'+border+';line-height:1.75;color:#5C4F38"><span style="color:#C0622A;font-weight:700;margin-right:6px">'+(i+1)+'.</span>'+h(row.step)+'</td></tr>';
         });
         out+='</table>';
       }else if(ings.length){
@@ -3624,8 +3624,8 @@ function buildCookbookHtml(){
   var letters={};
   sorted.forEach(function(r){var l=(r.name||'?')[0].toUpperCase();if(!letters[l])letters[l]=[];letters[l].push(r.name+(r.author?' ('+r.author+')':''));});
   Object.keys(letters).sort().forEach(function(l){
-    out+='<div style="margin-bottom:12px;break-inside:avoid"><strong style="font-size:14px;color:#1F5C46">'+l+'</strong><ul style="list-style:none;padding-left:10px;margin-top:4px">';
-    letters[l].forEach(function(name){out+='<li style="font-size:12.5px;padding:2px 0;border-bottom:1px dotted #DDE3E0">'+h(name)+'</li>';});
+    out+='<div style="margin-bottom:12px;break-inside:avoid"><strong style="font-size:14px;color:#C0622A">'+l+'</strong><ul style="list-style:none;padding-left:10px;margin-top:4px">';
+    letters[l].forEach(function(name){out+='<li style="font-size:12.5px;padding:2px 0;border-bottom:1px dotted #E0D5C0">'+h(name)+'</li>';});
     out+='</ul></div>';
   });
   out+='</div></div>';
@@ -3633,7 +3633,7 @@ function buildCookbookHtml(){
   return out;
 }
 /* ---- PDF: opens the cookbook in the browser's print window ("Save as PDF"). Real text, no giant image to build. ---- */
-var PRINT_CSS='@page{size:A4;margin:14mm 12mm}*{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}body{font-family:Georgia,"Times New Roman",serif;color:#1C2723;-webkit-print-color-adjust:exact;print-color-adjust:exact}#book{max-width:760px;margin:0 auto;padding:8px 6px}ul{list-style:none}table{width:100%;border-collapse:collapse}tr{page-break-inside:avoid}.pbar{position:sticky;top:0;z-index:5;background:#1C2723;color:#F7F8F7;padding:10px 14px;font:14px/1.4 system-ui,-apple-system,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pbar button{background:#1F5C46;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}@media print{.pbar{display:none}#book{max-width:none;padding:0}}';
+var PRINT_CSS='@page{size:A4;margin:14mm 12mm}*{box-sizing:border-box;margin:0;padding:0}html,body{background:#fff}body{font-family:Georgia,"Times New Roman",serif;color:#2C2416;-webkit-print-color-adjust:exact;print-color-adjust:exact}#book{max-width:760px;margin:0 auto;padding:8px 6px}ul{list-style:none}table{width:100%;border-collapse:collapse}tr{page-break-inside:avoid}.pbar{position:sticky;top:0;z-index:5;background:#2C2416;color:#F9F4EC;padding:10px 14px;font:14px/1.4 system-ui,-apple-system,sans-serif;display:flex;gap:12px;align-items:center;flex-wrap:wrap}.pbar button{background:#C0622A;color:#fff;border:0;border-radius:8px;padding:8px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}@media print{.pbar{display:none}#book{max-width:none;padding:0}}';
 function printDocHtml(body,autoPrint){
   return'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wortmann Family Cookbook</title><style>'+PRINT_CSS+'</style></head><body>'+
     '<div class="pbar"><span>Your cookbook is ready. In the print window, choose <b>Save as PDF</b> as the printer.</span><button onclick="window.print()">Print / Save as PDF</button></div>'+

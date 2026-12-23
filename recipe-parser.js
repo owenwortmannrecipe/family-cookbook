@@ -280,8 +280,8 @@ try{var x=new URL(u,base||undefined).toString();return x.replace(/^http:\/\//,'h
 }
 
 /* ---------- category / cuisine / diet mapping ---------- */
-var CATS=['Breakfast','Lunch','Dinner','Dessert','Snack','Soup','Salad','Baking','Drink','Side Dish','Appetizer'];
-var CAT_SYN=[['Breakfast',/breakfast|brunch/],['Dessert',/dessert|cake|cookie|brownie|pie\b/],['Soup',/soup|stew|chowder/],['Salad',/salad/],['Baking',/bread|baking|baked goods/],['Drink',/drink|beverage|cocktail|smoothie/],['Side Dish',/side/],['Appetizer',/appetizer|starter|hors|dip/],['Snack',/snack/],['Lunch',/lunch|sandwich/],['Dinner',/dinner|main|entree|entr\u00e9e|supper/]];
+var CATS=['Breakfast','Lunch','Dinner','Dessert','Snack','Soup','Salad','Baking','Drink','Side Dish','Appetizer','Sauce'];
+var CAT_SYN=[['Breakfast',/breakfast|brunch/],['Dessert',/dessert|cake|cookie|brownie|pie\b/],['Soup',/soup|stew|chowder/],['Salad',/salad/],['Baking',/bread|baking|baked goods/],['Drink',/drink|beverage|cocktail|smoothie/],['Side Dish',/side/],['Sauce',/sauce|dressing|gravy|condiment/],['Appetizer',/appetizer|starter|hors|dip/],['Snack',/snack/],['Lunch',/lunch|sandwich/],['Dinner',/dinner|main|entree|entr\u00e9e|supper/]];
 function mapCategory(x){
 var items=toArr(x).reduce(function(a,v){return a.concat(String(v).split(','));},[]).map(function(v){return v.trim().toLowerCase();}).filter(Boolean);
 for(var k=0;k<items.length;k++){
