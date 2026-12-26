@@ -694,6 +694,14 @@ body.locked .tabbar{display:none!important}
 .step-row .step-grip{font-size:22px}
 .step-row textarea{width:100%;min-width:0;min-height:88px}
 .step-row.dragging{scale:1.02;box-shadow:0 0 0 3px var(--rust),0 14px 28px rgba(44,36,22,.3);transition:none}
+
+.cook-head{flex-wrap:wrap;gap:8px}
+.cook-head h2{flex:1 1 0;min-width:0;overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:899px){
+.cook-head{padding:1rem}
+.cook-head .x-btn{order:1;flex:none}
+.cook-head .btn{order:2;flex:1 1 140px;min-width:0;min-height:40px;margin-left:0!important;justify-content:center;white-space:normal}
+}
 </style>
 </head>
 <body class="locked">
