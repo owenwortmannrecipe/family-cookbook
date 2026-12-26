@@ -666,6 +666,28 @@ body.locked .tabbar{display:none!important}
 .al-menu p{font-size:calc(12px*var(--fs));color:var(--ink3);margin-top:.4rem}
 @media(max-width:599px){.al-drop{display:block}.al-menu{position:static;width:auto;max-height:none;box-shadow:none;margin-top:4px}}
 </style>
+<style>
+.ing-row{grid-template-columns:40px 2fr 1fr 1fr auto auto;grid-template-areas:"h name qty unit plus del";border-radius:var(--rs);transition:translate .2s,scale .18s,box-shadow .2s}
+.ing-row>.step-handle{grid-area:h;align-self:stretch;justify-content:center;min-height:40px}
+.ing-row .step-grip{font-size:22px}
+.ing-name{grid-area:name}.ing-qty{grid-area:qty}.ing-unit{grid-area:unit}.ing-plus-btn{grid-area:plus}.ing-del{grid-area:del}
+.ing-row input{min-width:0;width:100%}
+.ing-row.dragging{position:relative;z-index:6;scale:1.02;background:var(--warm);box-shadow:0 0 0 3px var(--rust),0 14px 28px rgba(44,36,22,.3);transition:none}
+.ing-row.dropping{position:relative;z-index:5}
+#ingList.moving .ing-row:not(.dragging){opacity:.55}
+@media(max-width:899px){
+.ing-row{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 44px;grid-template-areas:"h name name del" "h qty unit plus";gap:8px;padding:10px 8px 10px 2px;margin-bottom:10px;border:1.5px solid var(--border2)}
+.ing-row input,.step-row textarea{font-size:17px;padding:10px}
+.ing-row .icon-btn{min-width:44px;min-height:44px}
+.ing-row>.ing-plus{grid-column:2/-1}
+}
+.serv-box{display:block}
+.serv-now{font:600 18px 'Lora',serif;text-align:center}
+.serv-box input[type=range]{width:100%;height:36px;accent-color:var(--rust)}
+.serv-ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);padding:0 4px;margin-bottom:8px}
+.serv-ticks span{width:2em;text-align:center}
+.serv-box .unit-toggle{display:flex}.serv-box .unit-btn{flex:1;min-height:36px}
+</style>
 </head>
 <body class="locked">
 <div id="offlinePill" hidden>Offline — changes will sync when you’re back</div>
@@ -993,7 +1015,7 @@ body.locked .tabbar{display:none!important}
     <h1>Import a Recipe</h1>
     <p class="page-sub">Bring a recipe in from any website. It lands in the Add Recipe form so you can check it over before saving.</p>
     <div class="acct-tabs" style="margin-bottom:1rem">
-      <button class="acct-tab active" id="impTabClip" onclick="setImportTab('clip')">Clipper <small>(best)</small></button>
+      <button class="acct-tab active" id="impTabClip" onclick="setImportTab('clip')">Clipper <small>(computer)</small></button>
       <button class="acct-tab" id="impTabUrl" onclick="setImportTab('url')">Paste a link</button>
       <button class="acct-tab" id="impTabPaste" onclick="setImportTab('paste')">Paste page source</button>
     </div>
@@ -1018,6 +1040,7 @@ body.locked .tabbar{display:none!important}
     </div>
 
     <div id="impPaneUrl" style="display:none">
+      <button type="button" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;margin-bottom:.6rem" onclick="pasteAndImport()">Paste link and import</button>
       <p style="font-size:calc(13px*var(--fs));color:var(--ink3)">Paste a recipe's web address and the cookbook fetches the page through a public relay. Works on most recipe blogs; blocked by NYT Cooking and other paywalled or bot-protected sites — use the Clipper or <em>Paste page source</em> for those.</p>
       <div class="import-area">
         <input type="url" id="importUrl" placeholder="https://www.allrecipes.com/recipe/..." style="max-width:460px;margin:.6rem auto;display:block">
@@ -1067,6 +1090,7 @@ body.locked .tabbar{display:none!important}
         <div class="nutri-wrap"><label>Fat (g)</label><input type="number" id="f_fat" placeholder="12" min="0"></div>
       </div>
       <div class="section-sep">Ingredients <button class="add-row-btn" onclick="addIng()">＋ Add</button></div>
+      <div class="step-hint">Drag ⠿ to reorder ingredients.</div>
       <div id="ingList"></div>
       <div class="section-sep">Steps <button class="add-row-btn" onclick="addStep()">＋ Add</button></div>
       <div class="step-hint">Tip: press and hold the ⠿ grip next to a step's number, then drag it to a new spot. Use ＋ to add a blank step right below one.</div>
@@ -2163,6 +2187,7 @@ function viewRecipe(id,scale,metric){
   var ovEl=document.getElementById('viewOverlay'),prevTop=ovEl?ovEl.scrollTop:0,fresh=(scale===undefined);
   if(fresh){viewPanFrom=r.pan||'';viewPanTo='';viewPanOpen=false;}
   viewingId=id;
+  loadPdfLib();
   var base=+(r.servings||1);
   var s=scale||1;
   var m=metric||false;
@@ -2192,17 +2217,18 @@ function viewRecipe(id,scale,metric){
     (r.sourceUrl?'<p style="margin:-.5rem 0 .85rem"><a href="'+h(r.sourceUrl)+'" target="_blank" rel="noopener" style="color:var(--rust);font-size:calc(12.5px*var(--fs));font-weight:600">View original recipe</a></p>':'')+
     '<div class="view-actions-row">'+
     '<button class="btn btn-green btn-lg" onclick="startCook(\''+r.id+'\')">Start Cooking</button>'+
+    '<button class="btn btn-sm" onclick="shareRecipePdf()">Share or print PDF</button>'+
     '<button class="btn btn-sm" onclick="addToShoppingList(\''+r.id+'\')">Add to Shopping List</button>'+
     '<button class="btn btn-sm" onclick="markCooked(\''+r.id+'\')">Mark as Cooked Today</button>'+
     '</div>'+
     (r.lastCooked?'<p style="font-size:calc(12px*var(--fs));color:var(--ink3);margin:-.6rem 0 .85rem">Last cooked '+formatLastCooked(r.lastCooked)+'</p>':'')+
-    '<div class="slider-row"><label>Servings</label>'+
-    '<input type="range" min="0.25" max="'+Math.max(10,Math.ceil(s))+'" step="0.25" value="'+s+'" oninput="viewRecipe(\''+r.id+'\',+this.value,'+mArg+')" aria-label="Servings slider">'+
-    '<input type="number" class="serv-input" min="0.25" step="any" inputmode="decimal" value="'+scaledServings+'" title="Type any number of servings" aria-label="Number of servings" onchange="setServings(\''+r.id+'\',this.value,'+mArg+')" onkeydown="if(event.key===\'Enter\'){this.blur();}">'+
+    '<div class="slider-row serv-box"><div class="serv-now" id="servNow" aria-live="polite">'+servLabel(r,s)+'</div>'+
+    '<input type="range" min="0" max="6" step="1" value="'+servIndex(s)+'" aria-label="Recipe size" oninput="document.getElementById(\'servNow\').textContent=servLabel(recipes.find(function(x){return x.id===viewingId}),SERV_STEPS[this.value])" onchange="viewRecipe(viewingId,SERV_STEPS[this.value],'+mArg+')">'+
+    '<div class="serv-ticks">'+SERV_TICKS.map(function(t){return'<span>'+t+'</span>';}).join('')+'</div>'+
     '<div class="unit-toggle">'+
-    '<button class="unit-btn '+((!m)?'active':'')+'" onclick="viewRecipe(\''+r.id+'\','+s+',false)">Imperial</button>'+
-    '<button class="unit-btn '+((m===true)?'active':'')+'" onclick="viewRecipe(\''+r.id+'\','+s+',true)">Metric</button>'+
-    '<button class="unit-btn '+((m==='mass')?'active':'')+'" onclick="viewRecipe(\''+r.id+'\','+s+',\'mass\')" title="Cups of common ingredients become grams">By weight</button>'+
+    '<button class="unit-btn '+(!m?'active':'')+'" onclick="viewRecipe(\''+r.id+'\','+s+',false)">US</button>'+
+    '<button class="unit-btn '+(m===true?'active':'')+'" onclick="viewRecipe(\''+r.id+'\','+s+',true)">Metric</button>'+
+    '<button class="unit-btn '+(m==='mass'?'active':'')+'" onclick="viewRecipe(\''+r.id+'\','+s+',\'mass\')">Weight</button>'+
     '</div></div>'+
     viewToolsHtml(pan,m)+'<div class="view-meta">'+(r.servings?'<span>'+scaledServings+' servings</span>':'')+(r.active?'<span>Active: '+r.active+' min</span>':'')+(r.passive?'<span>Passive: '+r.passive+' min</span>':'')+((+r.active||0)+(+r.passive||0)?'<span>Total: '+((+r.active||0)+(+r.passive||0))+' min</span>':'')+'</div>'+
     ((r.cal||r.protein||r.carbs||r.fat)?'<div class="nutri-cards">'+(r.cal?'<div class="nc"><div class="val" style="color:var(--rust)">'+r.cal+'</div><div class="lbl">kcal</div></div>':'')+(r.protein?'<div class="nc"><div class="val" style="color:var(--blue)">'+r.protein+'g</div><div class="lbl">Protein</div></div>':'')+(r.carbs?'<div class="nc"><div class="val" style="color:var(--green)">'+r.carbs+'g</div><div class="lbl">Carbs</div></div>':'')+(r.fat?'<div class="nc"><div class="val" style="color:var(--red)">'+r.fat+'g</div><div class="lbl">Fat</div></div>':'')+'</div>':'')+
@@ -2220,11 +2246,43 @@ function viewRecipe(id,scale,metric){
   document.getElementById('viewOverlay').scrollTop=fresh?0:prevTop;   // keep your place when you tweak servings / pan / units
 }
 
-function setServings(id,val,m){
-  var r=recipes.find(function(x){return x.id===id;});if(!r)return;
-  var base=+(r.servings||1)||1,n=parseFloat(val);
-  if(!(n>0)){showToast('Enter a number of servings above 0');viewRecipe(id,viewScale,m);return;}
-  viewRecipe(id,Math.min(n,1000)/base,m);
+var SERV_STEPS=[.25,1/3,.5,1,2,3,4],SERV_TICKS=['¼×','⅓×','½×','1×','2×','3×','4×'];
+var SERV_NAMES=['Quarter','Third','Half','Original','Double','Triple','Quadruple'];
+function servIndex(s){var b=0;SERV_STEPS.forEach(function(v,i){if(Math.abs(v-s)<Math.abs(SERV_STEPS[b]-s))b=i;});return b;}
+function servLabel(r,s){var n=Math.round((+r.servings||0)*s*10)/10,k=SERV_NAMES[servIndex(s)];return n?'Serves '+n+' ('+k.toLowerCase()+')':k+' recipe';}
+function loadPdfLib(){
+  if(window.jspdf||document.getElementById('jspdfLib'))return;
+  var t=document.createElement('script');t.id='jspdfLib';t.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
+  t.onerror=function(){t.remove();};document.head.appendChild(t);
+}
+function pdfText(v){
+  var f={'⅓':'1/3','⅔':'2/3','⅛':'1/8','⅜':'3/8','⅝':'5/8','⅞':'7/8','⅙':'1/6','⅚':'5/6','⅕':'1/5'};
+  return String(v||'').replace(/(\d)(?=[⅓⅔⅛⅜⅝⅞⅙⅚⅕])/g,'$1 ').replace(/[⅓⅔⅛⅜⅝⅞⅙⅚⅕]/g,function(c){return f[c];}).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/⁄/g,'/').replace(/[^\n\x20-\x7e\xa0-\xff]/g,'');
+}
+function shareRecipePdf(){
+  var r=recipes.find(function(x){return x.id===viewingId;});if(!r)return;
+  if(!window.jspdf){loadPdfLib();showToast('Getting the PDF tool ready. Tap again in a moment.');return;}
+  var doc=new window.jspdf.jsPDF({unit:'pt',format:'letter'}),y=60;
+  function add(text,size,style,gap){
+    doc.setFont('times',style||'normal');doc.setFontSize(size);
+    doc.splitTextToSize(pdfText(text),500).forEach(function(line){if(y>740){doc.addPage();y=60;}doc.text(line,56,y);y+=size*1.35;});
+    y+=gap||0;
+  }
+  add(r.name,22,'bold',4);
+  add(servLabel(r,viewScale)+((+r.active||0)+(+r.passive||0)?'   Total time: '+((+r.active||0)+(+r.passive||0))+' min':''),11,'italic',8);
+  if(r.description)add(r.description,11,'italic',8);
+  var src=heroSrc(r);
+  if(/^data:image\//.test(src||''))try{var p=doc.getImageProperties(src),h2=Math.min(220,300*p.height/p.width),w=h2*p.width/p.height;doc.addImage(src,p.fileType,56,y,w,h2);y+=h2+22;}catch(e){console.warn(e);}
+  add('Ingredients',15,'bold',2);
+  (r.ingredients||[]).forEach(function(i){var c=convertIng(i,viewScale*viewPanF,viewMetric);add('•  '+[c.qty,c.unit,c.name].filter(Boolean).join(' ')+(c.alt?' ('+c.alt+')':''),12);});
+  y+=10;add('Instructions',15,'bold',2);
+  (r.steps||[]).forEach(function(t,i){add((i+1)+'.  '+t,12,'normal',5);});
+  if(r.sourceUrl){y+=8;add('Source: '+r.sourceUrl,9);}
+  var name=(pdfText(r.name).replace(/[^\w ]+/g,'').trim()||'recipe')+'.pdf';
+  var file=new File([doc.output('blob')],name,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:r.name}).catch(function(e){if(e.name!=='AbortError')doc.save(name);});
+  }else{doc.save(name);showToast('PDF downloaded. Attach it to an email or text.');}
 }
 var cookFactor=1,cookDone={},cookIngsOpen=true,cookUnits=false;
 function cookIngLine(i){
@@ -3239,11 +3297,12 @@ function toggleIngPlus(btn){var row=btn.closest('.ing-row'),box=row.querySelecto
 function addIng(name,qty,unit,qty2,unit2){
   name=name||'';qty=qty||'';unit=unit||'';qty2=qty2||'';unit2=unit2||'';
   var d=document.createElement('div');d.className='ing-row';
-  d.innerHTML='<input type="text" placeholder="Ingredient" value="'+h(name)+'" class="ing-name">'+
+  d.innerHTML='<div class="step-handle" role="button" tabindex="0" aria-label="Drag to reorder ingredient, or use the up and down arrow keys" onpointerdown="startStepDrag(event)" onkeydown="stepHandleKey(event)"><div class="step-grip" aria-hidden="true">⠿</div></div>'+
+    '<input type="text" placeholder="Ingredient" value="'+h(name)+'" class="ing-name">'+
     '<input type="text" placeholder="Amount" value="'+h(qty)+'" class="ing-qty">'+
     '<input type="text" placeholder="Unit" value="'+h(unit)+'" class="ing-unit">'+
     '<button class="icon-btn ing-plus-btn" type="button" onclick="toggleIngPlus(this)" title="Add a second amount, like 1 cup + 2 Tbsp" aria-label="Add a second amount">＋</button>'+
-    '<button class="icon-btn" onclick="this.closest(\'.ing-row\').remove()">✕</button>'+
+    '<button type="button" class="icon-btn ing-del" aria-label="Delete ingredient" onclick="this.closest(\'.ing-row\').remove();scheduleDraftSave()">✕</button>'+
     '<div class="ing-plus"'+(qty2?'':' hidden')+'><span>plus</span><input type="text" placeholder="Amount" value="'+h(qty2)+'" class="ing-qty2"><input type="text" placeholder="Unit" value="'+h(unit2)+'" class="ing-unit2"></div>';
   document.getElementById('ingList').appendChild(d);
 }
@@ -3271,10 +3330,10 @@ function startStepDrag(e){
   if(e.pointerType==='mouse'&&e.button!==0)return;
   e.preventDefault();
   if(dragRow)endStepDrag();
-  dragRow=e.currentTarget.closest('.step-row');dragY=e.clientY;dragTy=0;
+  dragRow=e.currentTarget.closest('.step-row,.ing-row');dragY=e.clientY;dragTy=0;
   dragGrab=dragY-dragRow.getBoundingClientRect().top;     // where inside the step you grabbed it
   dragRow.style.translate='';dragRow.classList.remove('dropping');
-  dragRow.classList.add('dragging');document.getElementById('stepList').classList.add('moving');
+  dragRow.classList.add('dragging');dragRow.parentNode.classList.add('moving');
   document.addEventListener('pointermove',dragStepMove);
   document.addEventListener('pointerup',endStepDrag);
   document.addEventListener('pointercancel',endStepDrag);
@@ -3294,7 +3353,7 @@ function flipStep(el,d){        // slide a neighbour from its old spot to its ne
   el.style.transform='';
 }
 function dragPlace(){
-  var list=document.getElementById('stepList'),before=null,others=stepRows().filter(function(r){return r!==dragRow;});
+  var list=dragRow.parentNode,before=null,others=Array.prototype.filter.call(list.children,function(r){return r!==dragRow;});
   for(var i=0;i<others.length;i++){var b=others[i].getBoundingClientRect();if(dragY<b.top+b.height/2){before=others[i];break;}}
   var needMove=before?(dragRow.nextElementSibling!==before):(list.lastElementChild!==dragRow);
   if(needMove){
@@ -3317,10 +3376,11 @@ function endStepDrag(){
   document.removeEventListener('pointerup',endStepDrag);
   document.removeEventListener('pointercancel',endStepDrag);
   cancelAnimationFrame(dragRaf);
-  var l=document.getElementById('stepList');if(l)l.classList.remove('moving');
+  ['stepList','ingList'].forEach(function(i){document.getElementById(i).classList.remove('moving');});
   var row=dragRow;dragRow=null;
   if(row){                      // set the step down gently into its slot
     row.classList.add('dropping');row.classList.remove('dragging');row.style.translate='0 0';
+    scheduleDraftSave();
     setTimeout(function(){row.classList.remove('dropping');row.style.translate='';},260);
   }
   renumberSteps();
@@ -3328,10 +3388,10 @@ function endStepDrag(){
 function stepHandleKey(e){      // keyboard alternative: focus the grip, then ↑ / ↓
   if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
   e.preventDefault();
-  var row=e.currentTarget.closest('.step-row'),list=row.parentNode;
+  var row=e.currentTarget.closest('.step-row,.ing-row'),list=row.parentNode;
   var sib=e.key==='ArrowUp'?row.previousElementSibling:row.nextElementSibling;if(!sib)return;
   if(e.key==='ArrowUp')list.insertBefore(row,sib);else list.insertBefore(sib,row);
-  renumberSteps();e.currentTarget.focus();
+  renumberSteps();scheduleDraftSave();e.currentTarget.focus();
 }
 function toggleCheck(label){setTimeout(function(){label.classList.toggle('checked',label.querySelector('input').checked);},0);}
 function previewPhoto(){
@@ -3440,6 +3500,21 @@ async function importRecipe(){
   var html=await fetchPageHtml(url);
   if(!html){result.innerHTML='Could not fetch the page. This site likely blocks automated access (NYT Cooking, paywalled sites). Use the Clip Recipe bookmarklet or the <a href="#" onclick="setImportTab(\'paste\');return false" style="color:var(--rust);font-weight:700">Paste page source</a> tab instead.';return;}
   importFromHtml(html,url);
+  var rc=window._importPrefill;
+  if(window.innerWidth<900&&rc&&rc.ingredients.length&&rc.steps.length&&!findDuplicate(rc)){showPage('recipes');openAdd(rc);showToast('Recipe imported. Check it and save.');}
+}
+function firstUrl(t){var m=/https?:\/\/\S+/.exec(t||'');return m?m[0]:'';}
+async function pasteAndImport(){
+  var box=document.getElementById('importUrl'),u='';
+  try{u=firstUrl(await navigator.clipboard.readText());}catch(e){}
+  if(!u){box.focus();showToast('Press and hold the box, choose Paste, then tap Fetch Recipe');return;}
+  box.value=u;importRecipe();
+}
+function checkForSharedRecipe(){
+  var q=new URLSearchParams(location.search),u=firstUrl([q.get('url'),q.get('text'),q.get('title')].join(' '));
+  if(!u)return;
+  history.replaceState(null,'',location.pathname);
+  showPage('import');setImportTab('url');document.getElementById('importUrl').value=u;importRecipe();
 }
 function importFromPaste(){
   var txt=document.getElementById('importPaste').value.trim();
@@ -3730,6 +3805,8 @@ function checkForClippedRecipe(){
 }
 initBookmarklet();
 checkForClippedRecipe();
+if(window.innerWidth<900)setImportTab('url');
+checkForSharedRecipe();
 updateWakeLockUI();
 updateAutoAdvanceUI();
 document.querySelector('.main').addEventListener('click',function(){

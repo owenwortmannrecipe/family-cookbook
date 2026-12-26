@@ -4,10 +4,10 @@
 // needs to START offline (the Firebase SDK, the PDF library, fonts). It never
 // touches Firestore/Storage data requests — those go straight to the network
 // (the recipes themselves are kept for offline use by Firestore's own local copy).
-var CACHE_NAME = 'wfc-shell-v8';
+var CACHE_NAME = 'wfc-shell-v9';
 var CDN_CACHE = 'wfc-cdn-v1';
 // Versioned, effectively immutable files: cache-first. Fonts: stale-while-revalidate.
-var CDN_RE = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|cdnjs\.cloudflare\.com\/ajax\/libs\/html2pdf)/;
+var CDN_RE = /^https:\/\/(www\.gstatic\.com\/firebasejs\/|cdnjs\.cloudflare\.com\/ajax\/libs\/(html2pdf|jspdf))/;
 var FONT_RE = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 var SHELL_FILES = [
   './',
